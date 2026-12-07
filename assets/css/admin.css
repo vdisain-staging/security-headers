@@ -54,6 +54,37 @@
 	white-space: nowrap;
 }
 
+.vsh-settings__status {
+	display: grid;
+	grid-template-columns: 20px minmax(0, 1fr);
+	gap: 14px;
+	padding: 16px 20px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.vsh-settings__status .dashicons {
+	color: #646970;
+}
+
+.vsh-settings__status.is-ok .dashicons {
+	color: #007017;
+}
+
+.vsh-settings__status.is-warning .dashicons {
+	color: #996800;
+}
+
+.vsh-settings__code {
+	margin: 10px 0 0;
+	padding: 10px 12px;
+	border-radius: 4px;
+	background: #f0f0f1;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+	line-height: 1.6;
+	overflow-x: auto;
+}
+
 .vsh-settings__footer {
 	display: flex;
 	align-items: center;

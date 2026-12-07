@@ -23,10 +23,18 @@ class Headers {
 	}
 
 	/**
+	 * True when the emergency constant turns all output off.
+	 */
+	public static function is_disabled(): bool {
+		return defined( 'VDISAIN_SECURITY_HEADERS_DISABLED' ) && VDISAIN_SECURITY_HEADERS_DISABLED;
+	}
+
+	/**
+	 * @param bool|null $https Whether to include HSTS. Null asks the current request.
 	 * @return array<string, string>
 	 */
-	public static function collect(): array {
-		if ( defined( 'VDISAIN_SECURITY_HEADERS_DISABLED' ) && VDISAIN_SECURITY_HEADERS_DISABLED ) {
+	public static function collect( ?bool $https = null ): array {
+		if ( self::is_disabled() ) {
 			return array();
 		}
 
@@ -49,7 +57,7 @@ class Headers {
 			$headers['X-Frame-Options'] = 'SAMEORIGIN';
 		}
 
-		if ( ! empty( $settings['hsts'] ) && is_ssl() ) {
+		if ( ! empty( $settings['hsts'] ) && ( $https ?? is_ssl() ) ) {
 			$headers['Strict-Transport-Security'] = 'max-age=31536000';
 		}
 

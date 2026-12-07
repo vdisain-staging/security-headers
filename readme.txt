@@ -4,11 +4,11 @@ Tags: security, headers
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Adds a few common HTTP security headers. It does not change permalinks, redirects, or server configuration.
+Adds a few common HTTP security headers, also to cached pages and behind a CDN. It does not change permalinks or redirects.
 
 == Description ==
 
@@ -25,7 +25,9 @@ Permissions-Policy is off until an administrator enables it. The only value is c
 
 A high score on SecurityHeaders.com does not mean a WordPress site is secure. This plugin only adds HTTP response headers.
 
-The plugin does not modify .htaccess, nginx, permalinks, rewrite rules, redirects, or response HTML.
+Cached pages get the headers through one marked block in .htaccess. The plugin checks the site after adding the block, and removes it if something is wrong or when the plugin is deactivated.
+
+The plugin does not modify nginx, permalinks, rewrite rules, redirects, or response HTML.
 
 == Installation ==
 
@@ -40,6 +42,12 @@ To stop header output without deleting settings, add this to `wp-config.php`:
 `define( 'VDISAIN_SECURITY_HEADERS_DISABLED', true );`
 
 == Changelog ==
+
+= 1.1.0 =
+* Cached pages get the enabled headers too, with or without a CDN, through one block in .htaccess.
+* With FlyingPress, the CDN is purged once when the block changes.
+* The settings page shows whether cached pages are covered.
+* "Settings saved" is shown once instead of twice.
 
 = 1.0.0 =
 * Initial release with five optional security headers and GitHub updates.
